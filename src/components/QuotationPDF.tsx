@@ -325,14 +325,14 @@ export default function QuotationPDF({ data }: { data: QuotationData }) {
 
   return (
     <Document
-      title={`Quotation ${data.quotationNo || ""} — ${COMPANY.name}`}
-      author={COMPANY.name}
+      title={`Quotation ${data.quotationNo || ""} — ${COMPANY.name.replace("\n", " ")}`}
+      author={COMPANY.name.replace("\n", " ")}
     >
       <Page size="A4" style={s.page}>
         {/* ---------------- Header: company details left, logo right -------- */}
         <View style={s.headerRow}>
           <View style={s.headerLeft}>
-            <Text style={[s.companyName, COMPANY.name.length > 24 ? { fontSize: 12.5 } : {}]}>
+            <Text style={[s.companyName, Math.max(...COMPANY.name.split("\n").map((l) => l.length)) > 24 ? { fontSize: 12.5 } : {}]}>
               {COMPANY.name}
             </Text>
             {COMPANY.slogan ? (

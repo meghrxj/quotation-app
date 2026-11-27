@@ -458,7 +458,7 @@ function QuotationPreview({ data }: { data: QuotationData }) {
       {/* Header: company details left, logo right */}
       <div className="flex items-center justify-between gap-4">
         <div>
-          <div className="text-[15px] font-bold tracking-wide text-navy">
+          <div className="whitespace-pre-line text-[15px] font-bold leading-5 tracking-wide text-navy">
             {COMPANY.name}
           </div>
           <div className="mb-1 text-[8px] font-bold uppercase tracking-[0.2em] text-brand">
@@ -495,7 +495,7 @@ function QuotationPreview({ data }: { data: QuotationData }) {
       <hr className="my-4 border-t-2 border-brand" />
 
       {/* Title (left) + Subject */}
-      <div className="text-[15px] font-bold tracking-wide text-navy">
+      <div className="whitespace-pre-line text-[15px] font-bold leading-5 tracking-wide text-navy">
         QUOTATION
       </div>
       <div className="mb-4 mt-0.5 text-[11px]">
@@ -676,7 +676,7 @@ function QuotationPreview({ data }: { data: QuotationData }) {
         <div className="text-[10px] italic text-slate-500">
           Authorised signatory
         </div>
-        <div className="text-[12px] font-bold tracking-wide text-navy">
+        <div className="whitespace-pre-line text-[12px] font-bold tracking-wide text-navy">
           {COMPANY.name}
         </div>
         <div className="mt-0.5 whitespace-pre-line text-[10px] leading-4">

@@ -61,7 +61,7 @@ export const BRANDS: Record<BrandKey, Brand> = {
   },
   shruti: {
     ...COMPANY,
-    name: "SHRUTI SAFETY & INDUSTRIAL SERVICES",
+    name: "SHRUTI SAFETY &\nINDUSTRIAL SERVICES",
     slogan: "",
     address:
       "Pirangut Lavasa Road, Opp. Minileck Co.\nA/P Pirangut, Tal. Mulshi, Dist. Pune\nMaharashtra (India)",

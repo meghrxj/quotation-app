@@ -71,8 +71,12 @@ export const BRANDS: Record<BrandKey, Brand> = {
     website: "",
     footer: "Shruti Safety & Industrial Services  ·  Pirangut, Pune",
     logo: "/shruti-logo.png",
-    stamp: null, // add "/shruti-stamp.png" here once you have a stamp image
-    bank: null, // add Shruti's bank details here to enable the bank box
+    stamp: "/shruti-stamp.png",
+    bank: {
+      name: "The Cosmos Co-op Bank Ltd, Paud Road, Pune",
+      account: "0191001015792",
+      ifsc: "COSB0000019",
+    },
   },
 };
 

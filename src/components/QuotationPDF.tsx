@@ -9,7 +9,7 @@ import {
   Font,
 } from "@react-pdf/renderer";
 import {
-  COMPANY,
+  BRANDS,
   PALETTE,
   QuotationData,
   computeTotals,
@@ -70,7 +70,7 @@ const s = StyleSheet.create({
     justifyContent: "space-between",
     alignItems: "center",
   },
-  headerLeft: { alignItems: "flex-start" },
+  headerLeft: { alignItems: "flex-start", flex: 1, marginRight: 14 },
   logoTile: {
     backgroundColor: cream,
     borderRadius: 4,
@@ -315,6 +315,7 @@ function SummaryRow({
 }
 
 export default function QuotationPDF({ data }: { data: QuotationData }) {
+  const COMPANY = BRANDS[data.brand];
   const toLines = data.to
     .split("\n")
     .map((l) => l.trim())
@@ -331,8 +332,14 @@ export default function QuotationPDF({ data }: { data: QuotationData }) {
         {/* ---------------- Header: company details left, logo right -------- */}
         <View style={s.headerRow}>
           <View style={s.headerLeft}>
-            <Text style={s.companyName}>{COMPANY.name}</Text>
-            <Text style={s.tagline}>{COMPANY.slogan}</Text>
+            <Text style={[s.companyName, COMPANY.name.length > 24 ? { fontSize: 12.5 } : {}]}>
+              {COMPANY.name}
+            </Text>
+            {COMPANY.slogan ? (
+              <Text style={s.tagline}>{COMPANY.slogan}</Text>
+            ) : (
+              <View style={{ height: 5 }} />
+            )}
             <Text style={s.headerLine}>{COMPANY.address}</Text>
             <Text style={s.headerLine}>
               GST NO: <Text style={s.headerStrong}>{COMPANY.gst}</Text>
@@ -343,12 +350,14 @@ export default function QuotationPDF({ data }: { data: QuotationData }) {
             <Text style={s.headerLine}>
               Mail: <Text style={s.headerStrong}>{COMPANY.email}</Text>
             </Text>
-            <Text style={s.headerLine}>
-              Website: <Text style={s.headerBrand}>{COMPANY.website}</Text>
-            </Text>
+            {COMPANY.website ? (
+              <Text style={s.headerLine}>
+                Website: <Text style={s.headerBrand}>{COMPANY.website}</Text>
+              </Text>
+            ) : null}
           </View>
           <View style={s.logoTile}>
-            <Image src="/shantanu-logo.png" style={s.logo} />
+            <Image src={COMPANY.logo} style={s.logo} />
           </View>
         </View>
 
@@ -458,7 +467,11 @@ export default function QuotationPDF({ data }: { data: QuotationData }) {
         {/* Grouped in one non-breaking container so they never split across pages */}
         <View wrap={false}>
           <View style={s.signatoryBlock}>
-            <Image src="/shantanu_stamp-removebg-preview.png" style={s.stamp} />
+            {COMPANY.stamp ? (
+              <Image src={COMPANY.stamp} style={s.stamp} />
+            ) : (
+              <View style={{ height: 60 }} />
+            )}
             <Text style={s.signatoryLabel}>Authorised signatory</Text>
             <Text style={s.signatoryName}>{COMPANY.name}</Text>
             <Text style={s.signatoryLine}>{COMPANY.address}</Text>
@@ -467,7 +480,7 @@ export default function QuotationPDF({ data }: { data: QuotationData }) {
             <Text style={s.signatoryEmail}>{COMPANY.email}</Text>
           </View>
 
-          {data.showBankDetails && (
+          {data.showBankDetails && COMPANY.bank && (
             <View style={s.bankBox}>
               <Text style={[s.metaLabel, { marginBottom: 6 }]}>
                 BANK DETAILS
@@ -493,7 +506,7 @@ export default function QuotationPDF({ data }: { data: QuotationData }) {
           <Text
             style={s.pageFooterText}
             render={({ pageNumber, totalPages }) =>
-              `Shantanu Enterprises  ·  Pirangut, Pune  ·  ${COMPANY.website}  ·  Page ${pageNumber} of ${totalPages}`
+              `${COMPANY.footer}  ·  Page ${pageNumber} of ${totalPages}`
             }
           />
         </View>

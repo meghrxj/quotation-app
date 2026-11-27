@@ -41,6 +41,41 @@ export const COMPANY = {
   ],
 } as const;
 
+export type BrandKey = "shantanu" | "shruti";
+
+export interface Brand {
+  name: string; slogan: string; address: string; gst: string; phone: string;
+  email: string; website: string; footer: string; logo: string; stamp: string | null;
+  bank: { name: string; account: string; ifsc: string } | null;
+  defaultSubject: string;
+  terms: readonly { readonly title: string; readonly body: string }[];
+  closingNote: readonly string[];
+}
+
+export const BRANDS: Record<BrandKey, Brand> = {
+  shantanu: {
+    ...COMPANY,
+    footer: "Shantanu Enterprises  ·  Pirangut, Pune  ·  shantanuent.in",
+    logo: "/shantanu-logo.png",
+    stamp: "/shantanu_stamp-removebg-preview.png",
+  },
+  shruti: {
+    ...COMPANY,
+    name: "SHRUTI SAFETY & INDUSTRIAL SERVICES",
+    slogan: "",
+    address:
+      "Pirangut Lavasa Road, Opp. Minileck Co.\nA/P Pirangut, Tal. Mulshi, Dist. Pune\nMaharashtra (India)",
+    gst: "27BBCPG2802G1Z6",
+    phone: "+91 8308820471  |  +91 9823671889",
+    email: "shrutisafety@gmail.com",
+    website: "",
+    footer: "Shruti Safety & Industrial Services  ·  Pirangut, Pune",
+    logo: "/shruti-logo.png",
+    stamp: null, // add "/shruti-stamp.png" here once you have a stamp image
+    bank: null, // add Shruti's bank details here to enable the bank box
+  },
+};
+
 // Brand palette (sampled from the company logo)
 export const PALETTE = {
   brand: "#467EB3",
@@ -70,6 +105,7 @@ export interface QuotationData {
   to: string; // multiline client name + address
   quotationNo: string;
   date: string;
+  brand: BrandKey; // which company the quotation is issued from
   subject: string; // printed as "Subject: …" under the QUOTATION title
   includeTotals: boolean; // appends TOTAL + GST summary rows to the table
   showBankDetails: boolean; // toggles the bank details block at the bottom

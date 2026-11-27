@@ -13,6 +13,8 @@ import {
   Trash2,
 } from "lucide-react";
 import {
+  BRANDS,
+  BrandKey,
   COMPANY,
   QuotationData,
   QuotationItem,
@@ -60,6 +62,7 @@ export default function Home() {
   const [includeTotals, setIncludeTotals] = useState(false);
   const [showBankDetails, setShowBankDetails] = useState(true);
   const [items, setItems] = useState<QuotationItem[]>([createEmptyItem()]);
+  const [brand, setBrand] = useState<BrandKey>("shantanu");
 
   // Default the date to today after mount (avoids server/client mismatch).
   useEffect(() => {
@@ -84,6 +87,7 @@ export default function Home() {
     );
 
   const data: QuotationData = {
+    brand,
     to,
     quotationNo,
     date,
@@ -100,8 +104,8 @@ export default function Home() {
         <div className="mx-auto flex max-w-[1480px] items-center gap-4 px-6 py-3">
           <div className="rounded-md bg-cream px-2 py-1">
             <Image
-              src="/shantanu-logo.png"
-              alt="Shantanu Enterprises"
+              src={BRANDS[brand].logo}
+              alt={BRANDS[brand].name}
               width={110}
               height={44}
               priority
@@ -132,6 +136,24 @@ export default function Home() {
               <FileText className="h-4 w-4 text-brand" aria-hidden />
               Client &amp; quotation details
             </h2>
+
+            <div className={labelCls}>Quoting as</div>
+            <div className="mb-4 grid grid-cols-2 gap-2">
+              {(["shantanu", "shruti"] as BrandKey[]).map((b) => (
+                <button
+                  key={b}
+                  type="button"
+                  onClick={() => setBrand(b)}
+                  className={`rounded-md border px-3 py-2 text-left text-xs font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-brand ${
+                    brand === b
+                      ? "border-brand bg-brand text-white"
+                      : "border-slate-300 bg-white text-slate-600 hover:border-brand"
+                  }`}
+                >
+                  {BRANDS[b].name}
+                </button>
+              ))}
+            </div>
 
             <label className={labelCls} htmlFor="subject">
               Subject
@@ -217,7 +239,8 @@ export default function Home() {
               <label className="flex cursor-pointer items-start gap-3 rounded-lg border border-slate-200 bg-slate-50/60 p-3 transition hover:border-brand/50">
                 <input
                   type="checkbox"
-                  checked={showBankDetails}
+                  checked={showBankDetails && !!BRANDS[brand].bank}
+                  disabled={!BRANDS[brand].bank}
                   onChange={(e) => setShowBankDetails(e.target.checked)}
                   className="mt-0.5 h-4 w-4 rounded border-slate-300 accent-[#467EB3]"
                 />
@@ -422,6 +445,7 @@ export default function Home() {
 // see what they are building before downloading.
 // ---------------------------------------------------------------------------
 function QuotationPreview({ data }: { data: QuotationData }) {
+  const COMPANY = BRANDS[data.brand];
   const toLines = data.to
     .split("\n")
     .map((l) => l.trim())
@@ -440,7 +464,7 @@ function QuotationPreview({ data }: { data: QuotationData }) {
           <div className="mb-1 text-[8px] font-bold uppercase tracking-[0.2em] text-brand">
             {COMPANY.slogan}
           </div>
-          <div className="text-[10px] leading-4 text-slate-500">
+          <div className="whitespace-pre-line text-[10px] leading-4 text-slate-500">
             {COMPANY.address}
             <br />
             GST NO: <span className="font-semibold text-ink">{COMPANY.gst}</span>
@@ -448,15 +472,19 @@ function QuotationPreview({ data }: { data: QuotationData }) {
             Phone: <span className="font-semibold text-ink">{COMPANY.phone}</span>
             <br />
             Mail: <span className="font-semibold text-ink">{COMPANY.email}</span>
-            <br />
-            Website:{" "}
-            <span className="font-semibold text-brand">{COMPANY.website}</span>
+            {COMPANY.website && (
+              <>
+                <br />
+                Website:{" "}
+                <span className="font-semibold text-brand">{COMPANY.website}</span>
+              </>
+            )}
           </div>
         </div>
         <div className="shrink-0 rounded bg-cream p-2">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/shantanu-logo.png"
+            src={COMPANY.logo}
             alt=""
             className="h-20 w-auto"
             aria-hidden
@@ -634,20 +662,24 @@ function QuotationPreview({ data }: { data: QuotationData }) {
 
       {/* Authorised signatory block (left) */}
       <div className="mt-4">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/shantanu_stamp-removebg-preview.png"
-          alt=""
-          aria-hidden
-          className="mb-1 h-[74px] w-auto opacity-90"
-        />
+        {COMPANY.stamp ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={COMPANY.stamp}
+            alt=""
+            aria-hidden
+            className="mb-1 h-[74px] w-auto opacity-90"
+          />
+        ) : (
+          <div className="h-[60px]" />
+        )}
         <div className="text-[10px] italic text-slate-500">
           Authorised signatory
         </div>
         <div className="text-[12px] font-bold tracking-wide text-navy">
           {COMPANY.name}
         </div>
-        <div className="mt-0.5 text-[10px] leading-4">
+        <div className="mt-0.5 whitespace-pre-line text-[10px] leading-4">
           {COMPANY.address}
           <br />
           {COMPANY.phone}
@@ -659,7 +691,7 @@ function QuotationPreview({ data }: { data: QuotationData }) {
       </div>
 
       {/* Bank details (very bottom, optional) */}
-      {data.showBankDetails && (
+      {data.showBankDetails && COMPANY.bank && (
         <div className="mt-4 w-[56%] rounded-r border-l-[3px] border-brand bg-soft px-3.5 py-3">
           <div className="mb-1.5 text-[8px] font-bold uppercase tracking-[0.15em] text-brand">
             Bank Details
@@ -683,7 +715,7 @@ function QuotationPreview({ data }: { data: QuotationData }) {
 
       {/* Footer strip */}
       <div className="mt-6 border-t border-slate-200 pt-2 text-center text-[9px] text-slate-400">
-        Shantanu Enterprises · Pirangut, Pune · {COMPANY.website} · Page 1 of 1
+        {COMPANY.footer} · Page 1 of 1
       </div>
     </div>
   );

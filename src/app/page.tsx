@@ -27,6 +27,7 @@ import {
   splitDescription,
   todayLongDate,
 } from "@/lib/company";
+import FormalPreview from "@/components/FormalPreview";
 
 // @react-pdf/renderer uses browser-only APIs, so the download button is loaded
 // client-side only. `ssr: false` prevents "window is not defined" at build time.
@@ -138,13 +139,13 @@ export default function Home() {
             </h2>
 
             <div className={labelCls}>Quoting as</div>
-            <div className="mb-4 grid grid-cols-2 gap-2">
-              {(["shantanu", "shruti"] as BrandKey[]).map((b) => (
+            <div className="mb-4 grid grid-cols-1 gap-2 sm:grid-cols-3">
+              {(Object.keys(BRANDS) as BrandKey[]).map((b) => (
                 <button
                   key={b}
                   type="button"
                   onClick={() => setBrand(b)}
-                  className={`rounded-md border px-3 py-2 text-left text-xs font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-brand ${
+                  className={`whitespace-pre-line rounded-md border px-3 py-2 text-left text-xs font-semibold leading-4 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-brand ${
                     brand === b
                       ? "border-brand bg-brand text-white"
                       : "border-slate-300 bg-white text-slate-600 hover:border-brand"
@@ -446,6 +447,7 @@ export default function Home() {
 // ---------------------------------------------------------------------------
 function QuotationPreview({ data }: { data: QuotationData }) {
   const COMPANY = BRANDS[data.brand];
+  if (COMPANY.theme === "formal") return <FormalPreview data={data} />;
   const toLines = data.to
     .split("\n")
     .map((l) => l.trim())

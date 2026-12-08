@@ -19,6 +19,7 @@ import {
   splitDescription,
   isMutedLine,
 } from "@/lib/company";
+import FormalQuotationPDF from "@/components/FormalQuotationPDF";
 
 // ---------------------------------------------------------------------------
 // Fonts — Noto Sans is bundled in /public/fonts and contains the ₹ glyph,
@@ -316,6 +317,7 @@ function SummaryRow({
 
 export default function QuotationPDF({ data }: { data: QuotationData }) {
   const COMPANY = BRANDS[data.brand];
+  if (COMPANY.theme === "formal") return <FormalQuotationPDF data={data} />;
   const toLines = data.to
     .split("\n")
     .map((l) => l.trim())

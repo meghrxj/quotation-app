@@ -13,6 +13,17 @@ const notoSans = localFont({
   display: "swap",
 });
 
+// Serif face for the formal (Maitreyee) letterhead preview
+const notoSerif = localFont({
+  src: [
+    { path: "../../public/fonts/NotoSerif-Regular.ttf", weight: "400", style: "normal" },
+    { path: "../../public/fonts/NotoSerif-Italic.ttf", weight: "400", style: "italic" },
+    { path: "../../public/fonts/NotoSerif-Bold.ttf", weight: "700", style: "normal" },
+  ],
+  variable: "--font-serif",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   title: "Quotation Generator — Shantanu Enterprises",
   description:
@@ -24,7 +35,7 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body className={`${notoSans.className} antialiased`}>{children}</body>
+      <body className={`${notoSans.className} ${notoSerif.variable} antialiased`}>{children}</body>
     </html>
   );
 }

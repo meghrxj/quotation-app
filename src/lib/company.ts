@@ -41,7 +41,7 @@ export const COMPANY = {
   ],
 } as const;
 
-export type BrandKey = "shantanu" | "shruti";
+export type BrandKey = "shantanu" | "shruti" | "maitreyee";
 
 export interface Brand {
   name: string; slogan: string; address: string; gst: string; phone: string;
@@ -50,6 +50,8 @@ export interface Brand {
   defaultSubject: string;
   terms: readonly { readonly title: string; readonly body: string }[];
   closingNote: readonly string[];
+  theme?: "modern" | "formal"; // "formal" uses the letterhead layout (FormalQuotationPDF)
+  seal?: string; // monogram used on the formal letterhead
 }
 
 export const BRANDS: Record<BrandKey, Brand> = {
@@ -77,6 +79,21 @@ export const BRANDS: Record<BrandKey, Brand> = {
       account: "0191001015792",
       ifsc: "COSB0000019",
     },
+  },
+  maitreyee: {
+    ...COMPANY,
+    theme: "formal",
+    name: "MAITREYEE TRADING CORPORATION",
+    slogan: "",
+    address: "Shop 3, A Wing, Matalwadi Phata, Pirangut, Pune 412115",
+    gst: "27AKFPC1650D1ZR",
+    phone: "+91 7350002921",
+    website: "",
+    footer: "Maitreyee Trading Corporation  ·  Pirangut, Pune 412115",
+    logo: "/maitreyee-logo.png",
+    seal: "/maitreyee-seal.png",
+    stamp: null, // add "/maitreyee-stamp.png" here once you have a stamp image
+    bank: null, // add Maitreyee's own bank details here to enable the bank box
   },
 };
 

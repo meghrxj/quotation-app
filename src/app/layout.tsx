@@ -14,11 +14,11 @@ const notoSans = localFont({
 });
 
 // Serif face for the formal (Maitreyee) letterhead preview
-const notoSerif = localFont({
+const garamond = localFont({
   src: [
-    { path: "../../public/fonts/NotoSerif-Regular.ttf", weight: "400", style: "normal" },
-    { path: "../../public/fonts/NotoSerif-Italic.ttf", weight: "400", style: "italic" },
-    { path: "../../public/fonts/NotoSerif-Bold.ttf", weight: "700", style: "normal" },
+    { path: "../../public/fonts/EBGaramond-Regular.ttf", weight: "400", style: "normal" },
+    { path: "../../public/fonts/EBGaramond-Italic.ttf", weight: "400", style: "italic" },
+    { path: "../../public/fonts/EBGaramond-SemiBold.ttf", weight: "600", style: "normal" },
   ],
   variable: "--font-serif",
   display: "swap",
@@ -35,7 +35,7 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body className={`${notoSans.className} ${notoSerif.variable} antialiased`}>{children}</body>
+      <body className={`${notoSans.className} ${garamond.variable} antialiased`}>{children}</body>
     </html>
   );
 }

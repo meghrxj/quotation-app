@@ -15,7 +15,6 @@ import {
 import {
   BRANDS,
   BrandKey,
-  COMPANY,
   QuotationData,
   QuotationItem,
   computeTotals,
@@ -59,7 +58,9 @@ export default function Home() {
   const [to, setTo] = useState("");
   const [quotationNo, setQuotationNo] = useState("");
   const [date, setDate] = useState("");
-  const [subject, setSubject] = useState<string>(COMPANY.defaultSubject);
+  const [clientName, setClientName] = useState("");
+  // Subject is built from the client name: "Quotation for <client>"
+  const subject = clientName.trim() ? `Quotation for ${clientName.trim()}` : "";
   const [includeTotals, setIncludeTotals] = useState(false);
   const [showBankDetails, setShowBankDetails] = useState(true);
   const [items, setItems] = useState<QuotationItem[]>([createEmptyItem()]);
@@ -103,15 +104,21 @@ export default function Home() {
       {/* ------------------------------ Top bar ------------------------------ */}
       <header className="border-b border-slate-200 bg-white">
         <div className="mx-auto flex max-w-[1480px] items-center gap-4 px-6 py-3">
-          <div className="rounded-md bg-cream px-2 py-1">
-            <Image
-              src={BRANDS[brand].logo}
-              alt={BRANDS[brand].name}
-              width={110}
-              height={44}
-              priority
-            />
-          </div>
+          {BRANDS[brand].logo ? (
+            <div className="rounded-md bg-cream px-2 py-1">
+              <Image
+                src={BRANDS[brand].logo}
+                alt={BRANDS[brand].name}
+                width={110}
+                height={44}
+                priority
+              />
+            </div>
+          ) : (
+            <div className="flex h-[52px] w-[126px] items-center justify-center rounded-md border border-slate-300 px-2 text-center font-serif text-[10px] font-semibold uppercase leading-tight tracking-[0.12em] text-ink">
+              {BRANDS[brand].name}
+            </div>
+          )}
           <div>
             <h1 className="text-base font-bold tracking-tight text-navy">
               Quotation Generator
@@ -156,19 +163,19 @@ export default function Home() {
               ))}
             </div>
 
-            <label className={labelCls} htmlFor="subject">
-              Subject
+            <label className={labelCls} htmlFor="clientName">
+              Client name
             </label>
             <input
-              id="subject"
+              id="clientName"
               type="text"
-              value={subject}
-              onChange={(e) => setSubject(e.target.value)}
-              placeholder="e.g. Techno-commercial offer — Fire, Safety & Rescue Products"
+              value={clientName}
+              onChange={(e) => setClientName(e.target.value)}
+              placeholder="e.g. Page Industries Limited"
               className={inputCls}
             />
             <p className="mt-1 text-[11px] text-slate-400">
-              Prints as a bold “Subject:” line under the QUOTATION title.
+              Subject prints as “Quotation for {clientName.trim() || "…"}”.
             </p>
 
             <label className={`${labelCls} mt-4`} htmlFor="to">

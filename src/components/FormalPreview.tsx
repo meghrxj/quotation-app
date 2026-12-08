@@ -10,209 +10,192 @@ import {
 } from "@/lib/company";
 
 // HTML mirror of FormalQuotationPDF.tsx for the live preview panel.
-const MAROON = "#6E1E2B";
-const GRID = "#8F8A86";
-const HEAD = "#F1EEEC";
-
-const cell = "border px-1.5 py-1.5";
+// Black and greys only, EB Garamond (font-serif), ruled table.
+const th = "px-1.5 py-1.5 text-[10px] font-semibold tracking-[0.1em] text-[#111]";
+const td = "px-1.5 py-2 text-[12px]";
 
 export default function FormalPreview({ data }: { data: QuotationData }) {
-  const C = BRANDS[data.brand];
-  const plainName = C.name.replace("\n", " ");
+  const B = BRANDS[data.brand];
+  const plainName = B.name.replace("\n", " ");
   const toLines = data.to
     .split("\n")
     .map((l) => l.trim())
     .filter(Boolean);
   const totals = data.includeTotals ? computeTotals(data.items) : null;
-  const contactBits = [
-    `GSTIN: ${C.gst}`,
-    `Tel: ${C.phone}`,
-    C.email ? `Email: ${C.email}` : "",
-  ].filter(Boolean);
+  const contacts = [`GSTIN ${B.gst}`, `Tel. ${B.phone}`, B.email || ""].filter(Boolean);
 
   return (
-    <div className="mx-auto w-full max-w-[720px] bg-white px-10 py-7 text-[#1C1C1C] shadow-lg">
+    <div className="mx-auto w-full max-w-[720px] bg-white px-12 py-9 font-serif text-[12px] text-[#2B2B2B] shadow-lg">
       {/* Letterhead */}
       <div className="text-center">
-        {C.seal && <img src={C.seal} alt="" aria-hidden className="mx-auto h-11 w-11" />}
-        <div
-          className="mt-1.5 font-serif text-[19px] font-bold tracking-[0.14em]"
-          style={{ color: MAROON }}
-        >
-          {plainName}
+        <div className="text-[23px] tracking-[0.17em] text-[#111]">{plainName}</div>
+        <div className="mt-1 text-[11px] tracking-[0.03em] text-[#5E5E5E]">
+          {B.address.replace(/\n/g, ", ")}
         </div>
-        <div className="mt-0.5 text-[10px] text-[#5B5B5B]">
-          {C.address.replace(/\n/g, ", ")}
+        <div className="text-[11px] tracking-[0.03em] text-[#5E5E5E]">
+          {contacts.join("  ·  ")}
         </div>
-        <div className="text-[10px]">{contactBits.join("  |  ")}</div>
       </div>
-      <div className="mt-3 border-b-2" style={{ borderColor: MAROON }} />
-      <div className="mt-[2px] border-b" style={{ borderColor: MAROON }} />
+      <div className="mt-4 border-b border-[#111]" />
 
-      {/* Ref + date */}
-      <div className="mt-3 flex justify-between text-[11px]">
-        <span>
-          <b>Ref. No.:</b> {data.quotationNo || "—"}
-        </span>
-        <span>
-          <b>Date:</b> {data.date || "—"}
-        </span>
-      </div>
-
-      <div className="mt-3 text-center font-serif text-[15px] font-bold tracking-[0.3em] underline underline-offset-4">
-        QUOTATION
+      {/* Title + reference */}
+      <div className="mt-5 flex items-start justify-between">
+        <div className="text-[14px] font-semibold tracking-[0.33em] text-[#111]">QUOTATION</div>
+        <div className="text-right">
+          <div>
+            <b className="font-semibold text-[#111]">No.</b> {data.quotationNo || "—"}
+          </div>
+          <div>
+            <b className="font-semibold text-[#111]">Date</b> {data.date || "—"}
+          </div>
+        </div>
       </div>
 
       {/* Addressee */}
-      <div className="mt-3 text-[11px] leading-5">
+      <div className="mt-4 leading-[1.35]">
         <div>To,</div>
         {toLines.length === 0 ? (
           <div className="text-slate-400">Client name and address will appear here…</div>
         ) : (
           toLines.map((l, i) => (
-            <div key={i} className={i === 0 ? "font-bold" : ""}>
+            <div key={i} className={i === 0 ? "font-semibold text-[#111]" : ""}>
               {l}
             </div>
           ))
         )}
       </div>
-      <div className="mt-3 text-[11px]">
-        <b>Sub:</b>{" "}
-        {data.subject.trim() || <span className="text-slate-400">Subject will appear here…</span>}
+      <div className="mt-3.5 text-[12.5px]">
+        <b className="font-semibold text-[#111]">Subject:</b>{" "}
+        {data.subject.trim() || <span className="text-slate-400">Quotation for …</span>}
       </div>
-      <div className="mt-3 text-[11px]">Dear Sir / Madam,</div>
-      <div className="mt-1 text-[11px] leading-5">
-        With reference to your enquiry, we are pleased to submit our quotation for
-        the following items:
+      <div className="mt-3.5">Dear Sir / Madam,</div>
+      <div className="mt-1">
+        With reference to your enquiry, we are pleased to submit our quotation for the
+        following items.
       </div>
 
-      {/* Table */}
-      <table className="mt-3 w-full border-collapse text-[10px]" style={{ borderColor: GRID }}>
+      {/* Ruled table */}
+      <table className="mt-3.5 w-full border-collapse">
         <thead>
-          <tr className="font-serif text-[10px] font-bold" style={{ background: HEAD }}>
-            {[
-              ["Sr.", "w-[6%] text-center"],
-              ["Description of Goods", "w-[46%] text-left"],
-              ["Unit", "w-[8%] text-center"],
-              ["Qty", "w-[7%] text-center"],
-              ["Rate (₹)", "w-[14%] text-right"],
-              ["HSN", "w-[10%] text-center"],
-              ["GST", "w-[9%] text-center"],
-            ].map(([h, c]) => (
-              <th key={h} className={`${cell} ${c}`} style={{ borderColor: GRID }}>
-                {h}
-              </th>
-            ))}
+          <tr className="border-y border-[#111]">
+            <th className={`${th} w-[6%] text-center`}>NO.</th>
+            <th className={`${th} w-[47%] text-left`}>DESCRIPTION</th>
+            <th className={`${th} w-[8%] text-center`}>UNIT</th>
+            <th className={`${th} w-[7%] text-center`}>QTY</th>
+            <th className={`${th} w-[14%] text-right`}>RATE (₹)</th>
+            <th className={`${th} w-[9%] text-center`}>HSN</th>
+            <th className={`${th} w-[9%] text-center`}>GST</th>
           </tr>
         </thead>
         <tbody>
           {data.items.map((item, i) => {
             const { title, details } = splitDescription(item.description);
-            const b = { borderColor: GRID };
+            const last = i === data.items.length - 1 && !totals;
             return (
-              <tr key={item.id} className="align-top">
-                <td className={`${cell} text-center`} style={b}>{i + 1}</td>
-                <td className={cell} style={b}>
-                  <div className="text-[11px] font-bold leading-4">
+              <tr
+                key={item.id}
+                className={`align-top ${last ? "border-b border-[#111]" : "border-b border-[#C9C9C9]"}`}
+              >
+                <td className={`${td} text-center`}>{i + 1}</td>
+                <td className={td}>
+                  <div className="text-[12.5px] font-semibold leading-tight text-[#111]">
                     {title || <span className="text-slate-400">—</span>}
                   </div>
                   {details.map((d, j) => (
                     <div
                       key={j}
-                      className={`mt-0.5 leading-4 ${isMutedLine(d) ? "italic text-[#5B5B5B]" : ""}`}
+                      className={`mt-0.5 text-[11.5px] leading-snug ${
+                        isMutedLine(d) ? "italic text-[#5E5E5E]" : ""
+                      }`}
                     >
                       {d}
                     </div>
                   ))}
                 </td>
-                <td className={`${cell} text-center`} style={b}>{item.unit.trim() || "—"}</td>
-                <td className={`${cell} text-center`} style={b}>{formatQty(item.qty)}</td>
-                <td className={`${cell} text-right`} style={b}>{formatINR(item.rate)}</td>
-                <td className={`${cell} text-center`} style={b}>{item.hsn.trim() || "—"}</td>
-                <td className={`${cell} text-center`} style={b}>{item.gst.trim() || "—"}</td>
+                <td className={`${td} text-center`}>{item.unit.trim() || "—"}</td>
+                <td className={`${td} text-center`}>{formatQty(item.qty)}</td>
+                <td className={`${td} text-right`}>{formatINR(item.rate)}</td>
+                <td className={`${td} text-center`}>{item.hsn.trim() || "—"}</td>
+                <td className={`${td} text-center`}>{item.gst.trim() || "—"}</td>
               </tr>
             );
           })}
           {totals &&
             ([
-              ["Total (₹)", totals.base],
+              ["TOTAL (₹)", totals.base],
               ["GST (₹)", totals.gst],
-            ] as const).map(([label, value]) => (
-              <tr key={label} style={{ background: HEAD }}>
-                <td colSpan={4} className={`${cell} text-right font-serif font-bold`} style={{ borderColor: GRID }}>
+            ] as const).map(([label, value], k) => (
+              <tr key={label} className={k === 0 ? "border-t border-[#111]" : "border-b border-[#111]"}>
+                <td colSpan={4} className={`${td} text-right text-[10px] font-semibold tracking-[0.1em] text-[#111]`}>
                   {label}
                 </td>
-                <td className={`${cell} text-right font-bold`} style={{ borderColor: GRID }}>
+                <td className={`${td} text-right text-[12.5px] font-semibold text-[#111]`}>
                   {formatINR(value)}
                 </td>
-                <td colSpan={2} className={cell} style={{ borderColor: GRID }} />
+                <td colSpan={2} />
               </tr>
             ))}
         </tbody>
       </table>
 
       {/* Terms */}
-      <div className="mt-5 font-serif text-[12px] font-bold underline">Terms &amp; Conditions:</div>
-      <ol className="mt-1.5 space-y-1 text-[11px] leading-5">
-        {C.terms.map((t, i) => (
+      <div className="mt-5 text-[10px] font-semibold tracking-[0.18em] text-[#111]">
+        TERMS &amp; CONDITIONS
+      </div>
+      <ol className="mt-1.5 space-y-0.5">
+        {B.terms.map((t, i) => (
           <li key={t.title} className="flex">
             <span className="w-5 shrink-0">{i + 1}.</span>
             <span>
-              <b>{t.title}:</b> {t.body}
+              <b className="font-semibold text-[#111]">{t.title}.</b> {t.body}
             </span>
           </li>
         ))}
       </ol>
 
-      <div className="mt-4 whitespace-pre-line text-[11px] leading-5">
-        {C.closingNote.join("\n")}
-        {"\n\n"}Thanking you,
+      <div className="mt-4">
+        {B.closingNote.map((l) => (
+          <div key={l}>{l}</div>
+        ))}
+        <div className="mt-3">Thanking you,</div>
       </div>
 
       {/* Bank + signatory */}
-      <div className="mt-5 flex items-end justify-between gap-4">
-        {data.showBankDetails && C.bank ? (
-          <table className="w-[52%] border-collapse text-[10px]">
-            <tbody>
-              <tr>
-                <td colSpan={2} className={`${cell} font-serif font-bold`} style={{ borderColor: GRID, background: HEAD }}>
-                  Bank Details
-                </td>
-              </tr>
-              {[
-                ["Bank Name", C.bank.name],
-                ["Account No.", C.bank.account],
-                ["IFSC Code", C.bank.ifsc],
-              ].map(([k, v]) => (
-                <tr key={k}>
-                  <td className={`${cell} w-[34%] text-[#5B5B5B]`} style={{ borderColor: GRID }}>{k}</td>
-                  <td className={`${cell} font-bold`} style={{ borderColor: GRID }}>{v}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+      <div className="mt-6 flex items-end justify-between gap-4">
+        {data.showBankDetails && B.bank ? (
+          <div className="w-1/2">
+            <div className="mb-1.5 text-[10px] font-semibold tracking-[0.18em] text-[#111]">
+              BANK DETAILS
+            </div>
+            {[
+              ["Bank", B.bank.name],
+              ["Account No.", B.bank.account],
+              ["IFSC", B.bank.ifsc],
+            ].map(([k, v]) => (
+              <div key={k} className="flex">
+                <span className="w-24 shrink-0 text-[#5E5E5E]">{k}</span>
+                <span className="font-semibold text-[#111]">{v}</span>
+              </div>
+            ))}
+          </div>
         ) : (
           <div />
         )}
-        <div className="text-right text-[11px]">
+        <div className="text-right">
           <div>Yours faithfully,</div>
-          <div className="mt-0.5 font-serif font-bold" style={{ color: MAROON }}>
-            For {plainName}
-          </div>
-          {C.stamp ? (
-            <img src={C.stamp} alt="" aria-hidden className="ml-auto mt-1 h-[70px] w-auto opacity-90" />
+          <div className="mt-0.5 font-semibold tracking-[0.03em] text-[#111]">for {plainName}</div>
+          {B.stamp ? (
+            <img src={B.stamp} alt="" aria-hidden className="ml-auto mt-1 h-[70px] w-auto" />
           ) : (
             <div className="h-12" />
           )}
-          <div>Authorised Signatory</div>
+          <div className="ml-auto w-44 border-t border-[#111]" />
+          <div className="mt-1 text-[11px] text-[#5E5E5E]">Authorised Signatory</div>
         </div>
       </div>
 
-      <div
-        className="mt-6 border-t pt-1.5 text-center font-serif text-[9px] italic text-[#5B5B5B]"
-        style={{ borderColor: MAROON }}
-      >
-        {C.footer} · Page 1 of 1
+      <div className="mt-8 border-t border-[#C9C9C9] pt-1.5 text-center text-[10px] tracking-[0.05em] text-[#5E5E5E]">
+        {B.footer} · Page 1 of 1
       </div>
     </div>
   );

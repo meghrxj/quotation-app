@@ -88,10 +88,10 @@ export const BRANDS: Record<BrandKey, Brand> = {
     address: "Shop 3, A Wing, Matalwadi Phata, Pirangut, Pune 412115",
     gst: "27AKFPC1650D1ZR",
     phone: "+91 7350002921",
+    email: "", // TODO: add Maitreyee's own email address
     website: "",
     footer: "Maitreyee Trading Corporation  ·  Pirangut, Pune 412115",
-    logo: "/maitreyee-logo.png",
-    seal: "/maitreyee-seal.png",
+    logo: "", // formal letterhead is typographic only, no logo
     stamp: null, // add "/maitreyee-stamp.png" here once you have a stamp image
     bank: null, // add Maitreyee's own bank details here to enable the bank box
   },

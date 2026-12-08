@@ -115,7 +115,7 @@ export default function Home() {
               />
             </div>
           ) : (
-            <div className="flex h-[52px] w-[126px] items-center justify-center rounded-md border border-slate-300 px-2 text-center font-serif text-[10px] font-semibold uppercase leading-tight tracking-[0.12em] text-ink">
+            <div className="flex h-[52px] w-[126px] items-center justify-center rounded-md border border-slate-300 px-2 text-center font-inter text-[10px] font-semibold uppercase leading-tight tracking-[0.06em] text-ink">
               {BRANDS[brand].name}
             </div>
           )}
@@ -244,11 +244,11 @@ export default function Home() {
                 </span>
               </label>
 
+              {BRANDS[brand].bank && (
               <label className="flex cursor-pointer items-start gap-3 rounded-lg border border-slate-200 bg-slate-50/60 p-3 transition hover:border-brand/50">
                 <input
                   type="checkbox"
-                  checked={showBankDetails && !!BRANDS[brand].bank}
-                  disabled={!BRANDS[brand].bank}
+                  checked={showBankDetails}
                   onChange={(e) => setShowBankDetails(e.target.checked)}
                   className="mt-0.5 h-4 w-4 rounded border-slate-300 accent-[#467EB3]"
                 />
@@ -262,6 +262,7 @@ export default function Home() {
                   </span>
                 </span>
               </label>
+              )}
             </div>
           </section>
 

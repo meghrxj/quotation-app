@@ -19,173 +19,138 @@ import {
 } from "@/lib/company";
 
 // ---------------------------------------------------------------------------
-// Formal letterhead layout (brands with theme: "formal").
-// Typographic only: EB Garamond throughout, black and greys, ruled table with
-// no vertical lines. EB Garamond carries the ₹ glyph.
+// Clean, modern quotation layout (brands with theme: "formal").
+// Inter throughout, monochrome, hairline rules, summary block for totals.
+// Inter carries the ₹ glyph.
 // ---------------------------------------------------------------------------
 Font.register({
-  family: "Garamond",
+  family: "Inter",
   fonts: [
-    { src: "/fonts/EBGaramond-Regular.ttf", fontWeight: 400 },
-    { src: "/fonts/EBGaramond-SemiBold.ttf", fontWeight: 600 },
-    { src: "/fonts/EBGaramond-Italic.ttf", fontWeight: 400, fontStyle: "italic" },
+    { src: "/fonts/Inter-Regular.ttf", fontWeight: 400 },
+    { src: "/fonts/Inter-Medium.ttf", fontWeight: 500 },
+    { src: "/fonts/Inter-SemiBold.ttf", fontWeight: 600 },
   ],
 });
 Font.registerHyphenationCallback((word) => [word]);
 
-const INK = "#111111";
-const BODY = "#2B2B2B";
-const MUTED = "#5E5E5E";
-const HAIR = "#C9C9C9";
+const INK = "#0A0A0A";
+const BODY = "#262626";
+const MUTED = "#737373";
+const HAIR = "#E5E5E5";
 
 const COL = {
-  num: "6%",
-  desc: "47%",
+  num: "5%",
+  desc: "49%",
   unit: "8%",
   qty: "7%",
   rate: "14%",
   hsn: "9%",
-  gst: "9%",
+  gst: "8%",
 } as const;
-const TOTAL_LABEL_WIDTH = "68%";
 
 const s = StyleSheet.create({
   page: {
-    paddingTop: 44,
-    paddingHorizontal: 56,
-    paddingBottom: 68,
-    fontFamily: "Garamond",
-    fontSize: 10,
+    paddingTop: 48,
+    paddingHorizontal: 52,
+    paddingBottom: 70,
+    fontFamily: "Inter",
+    fontSize: 8.5,
     color: BODY,
   },
 
-  // ---- Letterhead ------------------------------------------------------------
-  name: {
-    fontSize: 21,
-    letterSpacing: 3.6,
-    color: INK,
-    textAlign: "center",
-  },
-  addr: {
-    fontSize: 9.5,
-    color: MUTED,
-    letterSpacing: 0.4,
-    textAlign: "center",
-    marginTop: 5,
-  },
-  contacts: {
-    fontSize: 9.5,
-    color: MUTED,
-    letterSpacing: 0.4,
-    textAlign: "center",
-    marginTop: 1.5,
-  },
-  rule: { borderBottomWidth: 0.6, borderBottomColor: INK, marginTop: 14 },
+  // ---- Header ----------------------------------------------------------------
+  header: { flexDirection: "row", justifyContent: "space-between" },
+  docTitle: { fontSize: 22, fontWeight: 600, color: INK, letterSpacing: -0.4 },
+  docNo: { fontSize: 9, color: MUTED, marginTop: 4 },
+  company: { alignItems: "flex-end", maxWidth: 250 },
+  companyName: { fontSize: 10, fontWeight: 600, color: INK, letterSpacing: 0.2 },
+  companyLine: { fontSize: 8, color: MUTED, marginTop: 2, textAlign: "right" },
 
-  // ---- Document head --------------------------------------------------------
-  headRow: {
+  // ---- Parties + meta -----------------------------------------------------------
+  infoRow: {
     flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "flex-start",
-    marginTop: 20,
+    marginTop: 34,
+    paddingTop: 14,
+    borderTopWidth: 0.6,
+    borderTopColor: HAIR,
   },
-  docTitle: {
-    fontSize: 12,
+  infoCol: { flex: 1, paddingRight: 16 },
+  infoLabel: { fontSize: 7.5, fontWeight: 500, color: MUTED, marginBottom: 5 },
+  toFirst: { fontSize: 9, fontWeight: 600, color: INK, marginBottom: 1.5 },
+  toLine: { fontSize: 8.5, marginBottom: 1.5 },
+  metaRow: { flexDirection: "row", marginBottom: 4 },
+  metaKey: { width: 78, color: MUTED },
+  metaVal: { flex: 1, fontWeight: 500, color: INK },
+
+  subject: {
+    fontSize: 13,
     fontWeight: 600,
-    letterSpacing: 4,
     color: INK,
+    letterSpacing: -0.2,
+    marginTop: 30,
   },
-  meta: { alignItems: "flex-end" },
-  metaLine: { fontSize: 10 },
-  label: { fontWeight: 600, color: INK },
 
-  toBlock: { marginTop: 16 },
-  toFirst: { fontSize: 10.5, fontWeight: 600, color: INK, lineHeight: 1.35 },
-  toLine: { fontSize: 10, lineHeight: 1.35 },
-  subject: { marginTop: 14, fontSize: 10.5 },
-  salutation: { marginTop: 14 },
-  intro: { marginTop: 4 },
-
-  // ---- Ruled table ------------------------------------------------------------
+  // ---- Table -----------------------------------------------------------------
   table: { marginTop: 14 },
   tr: { flexDirection: "row" },
-  thRow: {
-    borderTopWidth: 0.8,
-    borderBottomWidth: 0.5,
-    borderColor: INK,
-  },
+  thRow: { borderBottomWidth: 0.8, borderBottomColor: INK },
   th: {
-    fontSize: 8.5,
-    fontWeight: 600,
-    letterSpacing: 0.9,
-    color: INK,
-    paddingVertical: 6,
-    paddingHorizontal: 5,
+    fontSize: 7.5,
+    fontWeight: 500,
+    color: MUTED,
+    paddingBottom: 6,
+    paddingHorizontal: 4,
   },
-  row: { borderBottomWidth: 0.4, borderBottomColor: HAIR },
-  rowLast: { borderBottomWidth: 0.8, borderBottomColor: INK },
-  cell: { paddingVertical: 8, paddingHorizontal: 5 },
-  td: { fontSize: 10 },
-  descTitle: { fontSize: 10.5, fontWeight: 600, color: INK, lineHeight: 1.3 },
-  descLine: { fontSize: 9.5, lineHeight: 1.4, marginTop: 2 },
-  descMuted: { color: MUTED, fontStyle: "italic" },
+  row: { borderBottomWidth: 0.5, borderBottomColor: HAIR },
+  cell: { paddingVertical: 9, paddingHorizontal: 4 },
+  td: { fontSize: 8.5, color: BODY },
+  descTitle: { fontSize: 9, fontWeight: 600, color: INK },
+  descLine: { fontSize: 8, color: BODY, marginTop: 2.5, lineHeight: 1.35 },
+  descMuted: { color: MUTED },
   center: { textAlign: "center" },
   right: { textAlign: "right" },
-  totalFirst: { borderTopWidth: 0.8, borderTopColor: INK },
-  totalLabel: {
-    fontSize: 9,
-    fontWeight: 600,
-    letterSpacing: 0.9,
-    color: INK,
-    textAlign: "right",
-  },
-  totalValue: { fontSize: 10.5, fontWeight: 600, color: INK, textAlign: "right" },
 
-  // ---- Terms --------------------------------------------------------------------
-  sectionHead: {
-    fontSize: 8.5,
-    fontWeight: 600,
-    letterSpacing: 1.6,
-    color: INK,
-    marginBottom: 6,
-  },
-  terms: { marginTop: 20 },
-  termRow: { flexDirection: "row", marginBottom: 3.5 },
-  termNum: { width: 16 },
-  termText: { flex: 1 },
-
-  closing: { marginTop: 14 },
-
-  // ---- Bank (left) + signatory (right) ---------------------------------------------
-  bottomRow: {
+  // ---- Totals summary -----------------------------------------------------------
+  summary: { alignSelf: "flex-end", width: "42%", marginTop: 10 },
+  sumRow: {
     flexDirection: "row",
     justifyContent: "space-between",
-    alignItems: "flex-end",
-    marginTop: 22,
+    paddingVertical: 6,
+    borderBottomWidth: 0.5,
+    borderBottomColor: HAIR,
   },
-  bank: { width: "50%" },
-  bankRow: { flexDirection: "row", marginTop: 2 },
-  bankLabel: { width: 82, color: MUTED },
-  bankValue: { flex: 1, fontWeight: 600, color: INK },
-  sign: { alignItems: "flex-end" },
-  forName: { fontWeight: 600, color: INK, marginTop: 3, letterSpacing: 0.4 },
-  stamp: { width: 70, height: 70, marginTop: 4 },
-  signSpace: { height: 44 },
-  signLine: { width: 150, borderTopWidth: 0.5, borderTopColor: INK, marginTop: 2 },
-  signLabel: { marginTop: 3, fontSize: 9.5, color: MUTED },
+  sumKey: { color: MUTED },
+  sumVal: { fontWeight: 600, color: INK },
 
-  // ---- Footer ---------------------------------------------------------------------
+  // ---- Terms + closing ------------------------------------------------------------
+  block: { marginTop: 28 },
+  sectionHead: { fontSize: 7.5, fontWeight: 500, color: MUTED, marginBottom: 6 },
+  termRow: { flexDirection: "row", marginBottom: 3.5 },
+  termTitle: { width: 62, fontWeight: 500, color: INK },
+  termText: { flex: 1 },
+  note: { color: MUTED, marginTop: 14 },
+
+  // ---- Signatory ---------------------------------------------------------------------
+  sign: { marginTop: 34, width: 200 },
+  forName: { fontWeight: 600, color: INK },
+  stamp: { width: 70, height: 70, marginTop: 4 },
+  signSpace: { height: 42 },
+  signLine: { borderTopWidth: 0.6, borderTopColor: INK },
+  signLabel: { fontSize: 7.5, color: MUTED, marginTop: 4 },
+
+  // ---- Footer ----------------------------------------------------------------------
   footer: {
     position: "absolute",
-    bottom: 28,
-    left: 56,
-    right: 56,
-    borderTopWidth: 0.4,
+    bottom: 30,
+    left: 52,
+    right: 52,
+    flexDirection: "row",
+    justifyContent: "space-between",
+    borderTopWidth: 0.5,
     borderTopColor: HAIR,
-    paddingTop: 6,
-    alignItems: "center",
+    paddingTop: 7,
   },
-  footerText: { fontSize: 8, letterSpacing: 0.6, color: MUTED },
+  footerText: { fontSize: 7, color: MUTED },
 });
 
 function C({
@@ -206,11 +171,6 @@ export default function FormalQuotationPDF({ data }: { data: QuotationData }) {
     .map((l) => l.trim())
     .filter(Boolean);
   const totals = data.includeTotals ? computeTotals(data.items) : null;
-  const contacts = [
-    `GSTIN ${B.gst}`,
-    `Tel. ${B.phone}`,
-    B.email ? B.email : "",
-  ].filter(Boolean);
 
   return (
     <Document
@@ -218,74 +178,71 @@ export default function FormalQuotationPDF({ data }: { data: QuotationData }) {
       author={plainName}
     >
       <Page size="A4" style={s.page}>
-        {/* ---------------- Letterhead ---------------- */}
-        <Text style={s.name}>{plainName}</Text>
-        <Text style={s.addr}>{B.address.replace(/\n/g, ", ")}</Text>
-        <Text style={s.contacts}>{contacts.join("   ·   ")}</Text>
-        <View style={s.rule} />
-
-        {/* ---------------- Title + reference ---------------- */}
-        <View style={s.headRow}>
-          <Text style={s.docTitle}>QUOTATION</Text>
-          <View style={s.meta}>
-            <Text style={s.metaLine}>
-              <Text style={s.label}>No. </Text>
-              {data.quotationNo || "—"}
-            </Text>
-            <Text style={s.metaLine}>
-              <Text style={s.label}>Date </Text>
-              {data.date || "—"}
-            </Text>
+        {/* ---------------- Header ---------------- */}
+        <View style={s.header}>
+          <View>
+            <Text style={s.docTitle}>Quotation</Text>
+            {data.quotationNo ? <Text style={s.docNo}>No. {data.quotationNo}</Text> : null}
+          </View>
+          <View style={s.company}>
+            <Text style={s.companyName}>{plainName}</Text>
+            <Text style={s.companyLine}>{B.address.replace(/\n/g, ", ")}</Text>
+            <Text style={s.companyLine}>GSTIN {B.gst}</Text>
+            <Text style={s.companyLine}>{B.phone}</Text>
+            {B.email ? <Text style={s.companyLine}>{B.email}</Text> : null}
           </View>
         </View>
 
-        {/* ---------------- Addressee ---------------- */}
-        <View style={s.toBlock}>
-          <Text style={s.toLine}>To,</Text>
-          {toLines.length === 0 ? (
-            <Text style={s.toLine}>—</Text>
-          ) : (
-            toLines.map((l, i) => (
-              <Text key={i} style={i === 0 ? s.toFirst : s.toLine}>
-                {l}
-              </Text>
-            ))
-          )}
+        {/* ---------------- Parties + meta ---------------- */}
+        <View style={s.infoRow}>
+          <View style={s.infoCol}>
+            <Text style={s.infoLabel}>Quotation to</Text>
+            {toLines.length === 0 ? (
+              <Text style={s.toLine}>—</Text>
+            ) : (
+              toLines.map((l, i) => (
+                <Text key={i} style={i === 0 ? s.toFirst : s.toLine}>
+                  {l}
+                </Text>
+              ))
+            )}
+          </View>
+          <View style={s.infoCol}>
+            <Text style={s.infoLabel}>Details</Text>
+            <View style={s.metaRow}>
+              <Text style={s.metaKey}>Quotation no.</Text>
+              <Text style={s.metaVal}>{data.quotationNo || "—"}</Text>
+            </View>
+            <View style={s.metaRow}>
+              <Text style={s.metaKey}>Date</Text>
+              <Text style={s.metaVal}>{data.date || "—"}</Text>
+            </View>
+            <View style={s.metaRow}>
+              <Text style={s.metaKey}>Valid for</Text>
+              <Text style={s.metaVal}>30 days</Text>
+            </View>
+          </View>
         </View>
 
-        <Text style={s.subject}>
-          <Text style={s.label}>Subject: </Text>
-          {data.subject.trim() || "—"}
-        </Text>
-
-        <Text style={s.salutation}>Dear Sir / Madam,</Text>
-        <Text style={s.intro}>
-          With reference to your enquiry, we are pleased to submit our quotation
-          for the following items.
-        </Text>
+        {data.subject.trim() ? <Text style={s.subject}>{data.subject.trim()}</Text> : null}
 
         {/* ---------------- Table ---------------- */}
         <View style={s.table}>
           <View style={[s.tr, s.thRow]}>
-            <Text style={[s.th, s.center, { width: COL.num }]}>NO.</Text>
-            <Text style={[s.th, { width: COL.desc }]}>DESCRIPTION</Text>
-            <Text style={[s.th, s.center, { width: COL.unit }]}>UNIT</Text>
-            <Text style={[s.th, s.center, { width: COL.qty }]}>QTY</Text>
-            <Text style={[s.th, s.right, { width: COL.rate }]}>RATE (₹)</Text>
+            <Text style={[s.th, { width: COL.num }]}>#</Text>
+            <Text style={[s.th, { width: COL.desc }]}>Description</Text>
+            <Text style={[s.th, s.center, { width: COL.unit }]}>Unit</Text>
+            <Text style={[s.th, s.center, { width: COL.qty }]}>Qty</Text>
+            <Text style={[s.th, s.right, { width: COL.rate }]}>Rate (₹)</Text>
             <Text style={[s.th, s.center, { width: COL.hsn }]}>HSN</Text>
-            <Text style={[s.th, s.center, { width: COL.gst }]}>GST</Text>
+            <Text style={[s.th, s.right, { width: COL.gst }]}>GST</Text>
           </View>
 
           {data.items.map((item, i) => {
             const { title, details } = splitDescription(item.description);
-            const last = i === data.items.length - 1 && !totals;
             return (
-              <View
-                key={item.id}
-                wrap={false}
-                style={[s.tr, last ? s.rowLast : s.row]}
-              >
-                <C w={COL.num}><Text style={[s.td, s.center]}>{i + 1}</Text></C>
+              <View key={item.id} wrap={false} style={[s.tr, s.row]}>
+                <C w={COL.num}><Text style={[s.td, { color: MUTED }]}>{i + 1}</Text></C>
                 <C w={COL.desc}>
                   <Text style={s.descTitle}>{title || "—"}</Text>
                   {details.map((d, j) => (
@@ -299,87 +256,56 @@ export default function FormalQuotationPDF({ data }: { data: QuotationData }) {
                 </C>
                 <C w={COL.unit}><Text style={[s.td, s.center]}>{item.unit.trim() || "—"}</Text></C>
                 <C w={COL.qty}><Text style={[s.td, s.center]}>{formatQty(item.qty)}</Text></C>
-                <C w={COL.rate}><Text style={[s.td, s.right]}>{formatINR(item.rate)}</Text></C>
+                <C w={COL.rate}><Text style={[s.td, s.right, { color: INK, fontWeight: 500 }]}>{formatINR(item.rate)}</Text></C>
                 <C w={COL.hsn}><Text style={[s.td, s.center]}>{item.hsn.trim() || "—"}</Text></C>
-                <C w={COL.gst}><Text style={[s.td, s.center]}>{item.gst.trim() || "—"}</Text></C>
+                <C w={COL.gst}><Text style={[s.td, s.right]}>{item.gst.trim() || "—"}</Text></C>
               </View>
             );
           })}
-
-          {totals && (
-            <View wrap={false}>
-            {([
-              ["TOTAL (₹)", totals.base],
-              ["GST (₹)", totals.gst],
-            ] as const).map(([label, value], k) => (
-              <View
-                key={label}
-                style={[s.tr, k === 0 ? s.totalFirst : {}, k === 1 ? s.rowLast : {}]}
-              >
-                <C w={TOTAL_LABEL_WIDTH}><Text style={s.totalLabel}>{label}</Text></C>
-                <C w={COL.rate}><Text style={s.totalValue}>{formatINR(value)}</Text></C>
-              </View>
-            ))}
-            </View>
-          )}
         </View>
+
+        {/* ---------------- Totals (optional) ---------------- */}
+        {totals && (
+          <View style={s.summary} wrap={false}>
+            <View style={s.sumRow}>
+              <Text style={s.sumKey}>Total</Text>
+              <Text style={s.sumVal}>₹ {formatINR(totals.base)}</Text>
+            </View>
+            <View style={[s.sumRow, { borderBottomColor: INK, borderBottomWidth: 0.8 }]}>
+              <Text style={s.sumKey}>GST</Text>
+              <Text style={s.sumVal}>₹ {formatINR(totals.gst)}</Text>
+            </View>
+          </View>
+        )}
 
         {/* ---------------- Terms ---------------- */}
-        <View style={s.terms} wrap={false}>
-          <Text style={s.sectionHead}>TERMS &amp; CONDITIONS</Text>
-          {B.terms.map((t, i) => (
+        <View style={s.block} wrap={false}>
+          <Text style={s.sectionHead}>Terms &amp; conditions</Text>
+          {B.terms.map((t) => (
             <View key={t.title} style={s.termRow}>
-              <Text style={s.termNum}>{i + 1}.</Text>
-              <Text style={s.termText}>
-                <Text style={s.label}>{t.title}.</Text> {t.body}
-              </Text>
+              <Text style={s.termTitle}>{t.title}</Text>
+              <Text style={s.termText}>{t.body}</Text>
             </View>
           ))}
+          <Text style={s.note}>{B.closingNote.join(" ")}</Text>
         </View>
 
-        <View style={s.closing} wrap={false}>
-          {B.closingNote.map((l) => (
-            <Text key={l}>{l}</Text>
-          ))}
-          <Text style={{ marginTop: 10 }}>Thanking you,</Text>
-        </View>
-
-        {/* ---------------- Bank + signatory ---------------- */}
-        <View style={s.bottomRow} wrap={false}>
-          {data.showBankDetails && B.bank ? (
-            <View style={s.bank}>
-              <Text style={s.sectionHead}>BANK DETAILS</Text>
-              {[
-                ["Bank", B.bank.name],
-                ["Account No.", B.bank.account],
-                ["IFSC", B.bank.ifsc],
-              ].map(([k, v]) => (
-                <View key={k} style={s.bankRow}>
-                  <Text style={s.bankLabel}>{k}</Text>
-                  <Text style={s.bankValue}>{v}</Text>
-                </View>
-              ))}
-            </View>
-          ) : (
-            <View />
-          )}
-
-          <View style={s.sign}>
-            <Text>Yours faithfully,</Text>
-            <Text style={s.forName}>for {plainName}</Text>
-            {B.stamp ? <Image src={B.stamp} style={s.stamp} /> : <View style={s.signSpace} />}
-            <View style={s.signLine} />
-            <Text style={s.signLabel}>Authorised Signatory</Text>
-          </View>
+        {/* ---------------- Signatory ---------------- */}
+        <View style={s.sign} wrap={false}>
+          <Text style={s.forName}>For {plainName}</Text>
+          {B.stamp ? <Image src={B.stamp} style={s.stamp} /> : <View style={s.signSpace} />}
+          <View style={s.signLine} />
+          <Text style={s.signLabel}>Authorised signatory</Text>
         </View>
 
         {/* ---------------- Footer ---------------- */}
         <View style={s.footer} fixed>
+          <Text style={s.footerText}>
+            {plainName}  ·  GSTIN {B.gst}
+          </Text>
           <Text
             style={s.footerText}
-            render={({ pageNumber, totalPages }) =>
-              `${B.footer}   ·   Page ${pageNumber} of ${totalPages}`
-            }
+            render={({ pageNumber, totalPages }) => `Page ${pageNumber} of ${totalPages}`}
           />
         </View>
       </Page>

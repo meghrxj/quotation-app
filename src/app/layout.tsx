@@ -13,14 +13,14 @@ const notoSans = localFont({
   display: "swap",
 });
 
-// Serif face for the formal (Maitreyee) letterhead preview
-const garamond = localFont({
+// Inter for the modern (Maitreyee) quotation preview
+const inter = localFont({
   src: [
-    { path: "../../public/fonts/EBGaramond-Regular.ttf", weight: "400", style: "normal" },
-    { path: "../../public/fonts/EBGaramond-Italic.ttf", weight: "400", style: "italic" },
-    { path: "../../public/fonts/EBGaramond-SemiBold.ttf", weight: "600", style: "normal" },
+    { path: "../../public/fonts/Inter-Regular.ttf", weight: "400", style: "normal" },
+    { path: "../../public/fonts/Inter-Medium.ttf", weight: "500", style: "normal" },
+    { path: "../../public/fonts/Inter-SemiBold.ttf", weight: "600", style: "normal" },
   ],
-  variable: "--font-serif",
+  variable: "--font-inter",
   display: "swap",
 });
 
@@ -35,7 +35,7 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body className={`${notoSans.className} ${garamond.variable} antialiased`}>{children}</body>
+      <body className={`${notoSans.className} ${inter.variable} antialiased`}>{children}</body>
     </html>
   );
 }

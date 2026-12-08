@@ -4,7 +4,7 @@ const config: Config = {
   content: ["./src/**/*.{ts,tsx}"],
   theme: {
     extend: {
-      fontFamily: { serif: ["var(--font-serif)", "Georgia", "serif"] },
+      fontFamily: { inter: ["var(--font-inter)", "system-ui", "sans-serif"] },
       colors: {
         brand: { DEFAULT: "#467EB3", dark: "#35618B" },
         navy: "#1B2B3D",
